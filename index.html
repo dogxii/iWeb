@@ -1,301 +1,104 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="dogxi 的个人小站合集 —— 以 i 为代号的系列小工具" />
-  <meta property="og:title" content="iWeb" />
-  <meta property="og:description" content="dogxi 的个人小站合集" />
-  <meta property="og:type" content="website" />
-  <title>iWeb</title>
-  <style>
-    /* ── Reset & Base ── */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    /* ── Design Tokens ── */
-    :root {
-      --bg:          #f9f9f8;
-      --surface:     #ffffff;
-      --border:      #e8e8e5;
-      --text-primary:#1a1a18;
-      --text-muted:  #888880;
-      --accent:      #1a1a18;
-      --accent-soft: #f0f0ee;
-      --radius:      10px;
-      --transition:  160ms ease;
-
-      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
-                   system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-                   sans-serif;
-      --font-mono: "SF Mono", "Fira Code", "Cascadia Code", ui-monospace,
-                   monospace;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg:          #111110;
-        --surface:     #1c1c1a;
-        --border:      #2e2e2b;
-        --text-primary:#f0f0ed;
-        --text-muted:  #6b6b66;
-        --accent:      #f0f0ed;
-        --accent-soft: #242422;
-      }
-    }
-
-    /* ── Layout ── */
-    html { height: 100%; }
-
-    body {
-      min-height: 100%;
-      background-color: var(--bg);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 15px;
-      line-height: 1.6;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 4rem 1.25rem 3rem;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    .page {
-      width: 100%;
-      max-width: 520px;
-      display: flex;
-      flex-direction: column;
-      gap: 3rem;
-      flex: 1;
-    }
-
-    /* ── Header ── */
-    header {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .site-name {
-      font-family: var(--font-mono);
-      font-size: 1.5rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.15em;
-    }
-
-    .site-name .prefix { color: var(--text-muted); }
-
-    .site-tagline {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      font-weight: 400;
-    }
-
-    /* ── Project List ── */
-    .project-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .project-item a {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-      padding: 1rem 1.125rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      text-decoration: none;
-      color: inherit;
-      transition:
-        border-color var(--transition),
-        background-color var(--transition),
-        transform var(--transition);
-      will-change: transform;
-    }
-
-    .project-item a:hover {
-      border-color: var(--text-muted);
-      background-color: var(--accent-soft);
-      transform: translateY(-1px);
-    }
-
-    .project-item a:active { transform: translateY(0); }
-
-    .project-header {
-      display: flex;
-      align-items: baseline;
-      gap: 0.75rem;
-    }
-
-    .project-name {
-      font-family: var(--font-mono);
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      letter-spacing: -0.01em;
-    }
-
-    .project-badge {
-      font-size: 0.6875rem;
-      font-family: var(--font-mono);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 0.05em 0.45em;
-      line-height: 1.6;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .project-domain {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      white-space: nowrap;
-      margin-left: auto;
-    }
-
-    .project-desc {
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    /* ── Footer ── */
-    footer {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    footer a {
-      color: var(--text-muted);
-      text-decoration: none;
-      border-bottom: 1px solid var(--border);
-      transition: color var(--transition), border-color var(--transition);
-    }
-
-    footer a:hover {
-      color: var(--text-primary);
-      border-color: var(--text-primary);
-    }
-
-    /* ── Focus styles (accessibility) ── */
-    a:focus-visible {
-      outline: 2px solid var(--text-primary);
-      outline-offset: 3px;
-      border-radius: 4px;
-    }
-
-    /* ── Reduced motion ── */
-    @media (prefers-reduced-motion: reduce) {
-      .project-item a { transition: none; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>iWeb · Dogxi 的小工具</title>
+  <meta name="description" content="Dogxi 的 i 系列小工具。写简历、收集网址、制作封面与贴纸，或练习面试题。">
+  <meta property="og:title" content="iWeb · Dogxi 的小工具">
+  <meta property="og:description" content="iResume、iNav、iGoods、iCover、iSticker 和 iFace 的入口。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://i.dogxi.me/">
+  <link rel="canonical" href="https://i.dogxi.me/">
+  <link rel="icon" href="art/iweb.svg" type="image/svg+xml">
+  <script>
+    try {
+      const root = document.documentElement
+      root.dataset.view = localStorage.getItem("iweb.list") === "yes" ? "list" : "shelf"
+      const theme = localStorage.getItem("iweb.theme")
+      root.dataset.theme = ["light", "dark"].includes(theme) ? theme : ""
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
 </head>
 <body>
   <div class="page">
-
     <header>
-      <p class="site-name">
-        <span class="prefix">i</span>Web
-      </p>
-      <p class="site-tagline">dogxi 的个人小站合集</p>
+      <h1><span>i</span>Web</h1>
+      <a class="owner" href="https://github.com/dogxii" rel="noreferrer noopener" target="_blank" title="dogxi 的 GitHub，在新标签页打开">by dogxi</a>
+      <div class="controls" hidden>
+        <div role="group" aria-label="排列方式">
+          <button type="button" data-view="shelf" aria-pressed="true" title="物件" aria-label="物件">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>
+          </button>
+          <button type="button" data-view="list" aria-pressed="false" title="列表" aria-label="列表">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg>
+          </button>
+        </div>
+        <button type="button" id="theme" aria-label="切换配色">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.5 14a9.2 9.2 0 0 1-10.7-11 9.3 9.3 0 1 0 10.7 11Z"/><g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></g></svg>
+        </button>
+      </div>
     </header>
-
-    <main>
-      <ul class="project-list" id="project-list" aria-label="项目列表"></ul>
-    </main>
-
-    <footer>
-      <span>by</span>
-      <a href="https://github.com/dogxii" target="_blank" rel="noopener noreferrer">dogxi</a>
-    </footer>
-
-  </div>
-
-  <script>
-    // ──────────────────────────────────────────────
-    // 在这里维护导航列表，新增一个条目只需往数组里加一行
-    //
-    // 字段说明：
-    //   name   — 显示名称（必填）
-    //   url    — 跳转链接（必填）
-    //   desc   — 一句话描述（必填）
-    //   badge  — 状态标签，例如 "施工中" "beta" "new"（可选，不填则不显示）
-    // ──────────────────────────────────────────────
-    const PROJECTS = [
-      {
-        name:  "iResume",
-        url:   "https://resume.dogxi.me",
-        desc:  "个人简历 PDF 生成",
-      },
-      {
-        name:  "iNav",
-        url:   "https://nav.dogxi.me",
-        desc:  "个人导航站",
-        // badge: "施工中",
-      },
-      {
-        name:  "iGoods",
-        url:   "https://goods.dogxi.me",
-        desc:  "AI Agent 电子好物收集",
-      },
-      {
-        name:  "iCover",
-        url:   "https://cover.dogxi.me",
-        desc:  "亮/暗色拼接图生成",
-      },
-      {
-        name:  "iSticker",
-        url:   "https://sticker.dogxi.me",
-        desc:  "贴纸拼板生成，打印贴纸周边",
-      },
-      {
-        name:  "iFace",
-        url:   "https://face.dogxi.me",
-        desc:  "AI Agent 前端面试刷题",
-      },
-    ];
-    // ──────────────────────────────────────────────
-
-    (function render() {
-      const list = document.getElementById("project-list");
-
-      PROJECTS.forEach(({ name, url, desc, badge }) => {
-        const domain = url.replace(/^https?:\/\//, "");
-
-        const li = document.createElement("li");
-        li.className = "project-item";
-
-        li.innerHTML = `
-          <a href="${url}" target="_blank" rel="noopener noreferrer">
-            <div class="project-header">
-              <span class="project-name">${name}</span>
-              ${badge ? `<span class="project-badge">${badge}</span>` : ""}
-              <span class="project-domain">${domain}</span>
-            </div>
-            <p class="project-desc">${desc}</p>
+    <main aria-label="我的小工具">
+      <ul>
+        <li>
+          <a href="https://resume.dogxi.me" rel="noreferrer noopener" target="_blank" title="resume.dogxi.me，在新标签页打开">
+            <img src="art/resume.svg" alt="" width="230" height="184" draggable="false" style="--stand:5.2deg">
+            <span class="name">iResume</span>
+            <span class="caption">制作 PDF 简历</span>
+            <span class="address">resume.dogxi.me</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
           </a>
-        `;
-
-        list.appendChild(li);
-      });
-    })();
-  </script>
+        </li>
+        <li>
+          <a href="https://nav.dogxi.me" rel="noreferrer noopener" target="_blank" title="nav.dogxi.me，在新标签页打开">
+            <img src="art/nav.svg" alt="" width="230" height="184" draggable="false" style="--stand:-4.55deg">
+            <span class="name">iNav</span>
+            <span class="caption">常用网站导航</span>
+            <span class="address">nav.dogxi.me</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://goods.dogxi.me" rel="noreferrer noopener" target="_blank" title="goods.dogxi.me，在新标签页打开">
+            <img src="art/goods.svg" alt="" width="230" height="184" draggable="false" style="--stand:6.5deg">
+            <span class="name">iGoods</span>
+            <span class="caption">电子好物收藏</span>
+            <span class="address">goods.dogxi.me</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://cover.dogxi.me" rel="noreferrer noopener" target="_blank" title="cover.dogxi.me，在新标签页打开">
+            <img src="art/cover.svg" alt="" width="230" height="184" draggable="false" style="--stand:4.55deg">
+            <span class="name">iCover</span>
+            <span class="caption">拼接明暗截图</span>
+            <span class="address">cover.dogxi.me</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://sticker.dogxi.me" rel="noreferrer noopener" target="_blank" title="sticker.dogxi.me，在新标签页打开">
+            <img src="art/sticker.svg" alt="" width="230" height="184" draggable="false" style="--stand:6.5deg">
+            <span class="name">iSticker</span>
+            <span class="caption">排版打印贴纸</span>
+            <span class="address">sticker.dogxi.me</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://face.dogxi.me" rel="noreferrer noopener" target="_blank" title="face.dogxi.me，在新标签页打开">
+            <img src="art/face.svg" alt="" width="230" height="184" draggable="false" style="--stand:-5.2deg">
+            <span class="name">iFace</span>
+            <span class="caption">练习前端面试题</span>
+            <span class="address">face.dogxi.me</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </li>
+      </ul>
+    </main>
+  </div>
 </body>
 </html>
